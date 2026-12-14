@@ -11,6 +11,21 @@ License: MIT
 
 Moved to [settings](https://cookiecutter-django.readthedocs.io/en/latest/1-getting-started/settings.html).
 
+### Update datasets within Docker
+
+One can use the python script `weather_data_api/dl_data.py` to download the data from the climate datastore (CDS)
+
+For this, one needs to create the credentials file for using cdsapi:
+
+echo -e "url: https://ecds.ecmwf.int/api\nkey: <insert your key here>" > ~/.cdsapirc
+
+This could be done with ENV variables CDSAPI_KEY in the Dockerfile for example:
+
+echo -e "url: https://ecds.ecmwf.int/api\nkey: $CDSAPI_KEY" > ~/.cdsapirc
+
+As the datasets can be quite long to download, it is recommanded to install tmux within the docker container and then tmux attach -t era5 before one launch the script with python dl_data.py such that the script continues even if ssh connection is terminated.
+
+
 ## Basic Commands
 
 ### Setting Up Your Users
